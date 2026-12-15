@@ -4,7 +4,7 @@ import { fetchEvents, fetchTiers, formatUsd, type EventItem, type TierInfo } fro
 import { EventCard } from "@/components/EventCard";
 import { JourneyCta } from "@/components/JourneyCta";
 import { BADGES, PARTNERS } from "@/lib/brand";
-import { PARTNER_COURSES } from "@/lib/catalog";
+import { PARTNER_COURSES, PARTNER_NAMES } from "@/lib/catalog";
 import banner from "@/images/banner-hero.jpg";
 import { pageMeta } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ const BENEFITS = [
   { icon: "🏅", title: "Shareable digital badge", body: "Add it to LinkedIn and share it anywhere — employers can verify it online." },
   { icon: "📚", title: "Study library", body: "PDF books and guides chosen for your membership type." },
   { icon: "💼", title: "Agile job board", body: "Scrum Master, Product Owner and coaching roles, screened and updated daily." },
-  { icon: "🏷️", title: "Course & event discounts", body: "Member pricing on Scrum.org, ProKanban.org and Scrum Alliance courses." },
+  { icon: "🏷️", title: "Course & event discounts", body: `Member pricing on ${PARTNER_NAMES} courses.` },
   { icon: "🤝", title: "Professional network", body: "Meet Agile practitioners across Africa and grow your career together." },
 ];
 
@@ -111,7 +111,7 @@ export default async function HomePage() {
             {[
               [String(tiers.length || 5), "membership types"],
               [`${PARTNER_COURSES.length}+`, "partner courses"],
-              ["3", "global training partners"],
+              [String(PARTNERS.length), "global training partners"],
               ["100%", "online & verifiable"],
             ].map(([n, label]) => (
               <div key={label}>
@@ -268,7 +268,7 @@ export default async function HomePage() {
         <p className="text-sm font-semibold uppercase tracking-widest text-paca-500">Training partners</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight">Learn with the world&rsquo;s leading Agile bodies</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: "var(--text-muted)" }}>
-          Members get discounts on partner courses from Scrum.org, ProKanban.org and Scrum Alliance.
+          Members get discounts on partner courses from {PARTNER_NAMES}.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
           {PARTNERS.map((p) => (

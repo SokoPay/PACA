@@ -5,6 +5,7 @@ import { JourneyCta } from "./JourneyCta";
 import { MobileNav, type NavItem } from "./MobileNav";
 import { CookieSettingsLink } from "./CookieSettingsLink";
 import { badgeFor, PARTNERS } from "@/lib/brand";
+import { PARTNER_INFO, PARTNER_NAMES } from "@/lib/catalog";
 
 type NavChild = { label: string; href: string; note?: string; image?: StaticImageData; external?: boolean };
 
@@ -19,7 +20,7 @@ const NAV: Array<{ label: string; href: string; children?: NavChild[] }> = [
     children: [
       { label: "What is PACA", href: "/what-is-paca", note: "Our mission and standards" },
       { label: "Getting started", href: "/getting-started", note: "From registration to certification" },
-      { label: "Our partners", href: "/partners", note: "Scrum.org, ProKanban.org, Scrum Alliance" },
+      { label: "Our partners", href: "/partners", note: PARTNER_NAMES },
     ],
   },
   {
@@ -27,9 +28,7 @@ const NAV: Array<{ label: string; href: string; children?: NavChild[] }> = [
     href: "/courses",
     children: [
       { label: "All courses", href: "/courses", note: "Partner and PACA courses" },
-      { label: "Scrum.org courses", href: "/courses/partners/scrum-org" },
-      { label: "ProKanban.org courses", href: "/courses/partners/prokanban" },
-      { label: "Scrum Alliance courses", href: "/courses/partners/scrum-alliance" },
+      ...PARTNER_INFO.map((p) => ({ label: `${p.name} courses`, href: `/courses/partners/${p.slug}` })),
       { label: "PACA courses", href: "/courses#paca", note: "Coming soon" },
     ],
   },

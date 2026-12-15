@@ -29,6 +29,7 @@ import { PayMembershipButton } from "@/components/PayMembershipButton";
 import { ShareButtons, addToLinkedInUrl } from "@/components/ShareButtons";
 import { EventCard } from "@/components/EventCard";
 import { openNotifications } from "@/lib/notificationEvents";
+import { PARTNER_NAMES } from "@/lib/catalog";
 
 const PAYMENT_STATUS: Record<PaymentView["status"], string> = {
   INITIALIZED: "Started",
@@ -61,7 +62,7 @@ const PRIVILEGES: Array<{ title: string; body: string; href: string; icon: strin
   { title: "Digital badge", body: "A verified badge to share on LinkedIn and social media.", href: "#badge", icon: "🏅" },
   { title: "Study library", body: "PDF books and guides for your membership type.", href: "/dashboard/library", icon: "📚" },
   { title: "Agile job board", body: "Scrum, Product Owner and Agile roles screened for you, updated daily.", href: "/dashboard/jobs", icon: "💼" },
-  { title: "Course discounts", body: "Member discounts on Scrum.org, ProKanban.org and Scrum Alliance courses.", href: "/courses", icon: "🏷️" },
+  { title: "Course discounts", body: `Member discounts on ${PARTNER_NAMES} courses.`, href: "/courses", icon: "🏷️" },
   { title: "Event discounts", body: "Member discount codes for PACA and partner events.", href: "#events", icon: "🎟️" },
   { title: "Professional network", body: "Find and connect with PACA members across Africa.", href: "/dashboard/network", icon: "🤝" },
   { title: "Free competency test", body: "Check your level any time and learn from every answer.", href: "/assessment", icon: "📝", free: true },

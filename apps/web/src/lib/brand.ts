@@ -10,6 +10,7 @@ import proKanbanLogo from "@/images/kanbanpartner.jpeg";
 import proKanbanSmall from "@/images/kanbansmallpartner.jpeg";
 import scrumAllianceLogo from "@/images/scrumalliancepartner.jpeg";
 import scrumAllianceSmall from "@/images/scrumalliancesmallpartner.jpeg";
+import { isPartnerVisible } from "./partner-visibility";
 
 export interface Badge {
   tier: "STUDENT" | "PROFESSIONAL" | "EXECUTIVE" | "FELLOW" | "RETIRED";
@@ -71,7 +72,8 @@ export interface PartnerBrand {
   description: string;
 }
 
-export const PARTNERS: PartnerBrand[] = [
+/** Every partner, including temporarily hidden ones (see lib/partner-visibility.ts). */
+const ALL_PARTNERS: PartnerBrand[] = [
   {
     slug: "scrum-org",
     name: "Scrum.org",
@@ -97,6 +99,9 @@ export const PARTNERS: PartnerBrand[] = [
     description: "Agile and Scrum certifications, education and community.",
   },
 ];
+
+/** Partner logos shown on the site (home, partners page, footer, courses). */
+export const PARTNERS: PartnerBrand[] = ALL_PARTNERS.filter((p) => isPartnerVisible(p.slug));
 
 export function partnerBrand(slug: string): PartnerBrand | undefined {
   return PARTNERS.find((p) => p.slug === slug);

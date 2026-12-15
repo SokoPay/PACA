@@ -1,3 +1,5 @@
+import { isPartnerVisible, joinNames } from "./partner-visibility";
+
 /**
  * Course catalogue for "Explore courses".
  *
@@ -37,7 +39,8 @@ export interface PartnerInfo {
   groups: string[];
 }
 
-export const PARTNER_INFO: PartnerInfo[] = [
+/** Every partner, including temporarily hidden ones (see lib/partner-visibility.ts). */
+const ALL_PARTNER_INFO: PartnerInfo[] = [
   {
     slug: "scrum-org",
     name: "Scrum.org",
@@ -71,7 +74,7 @@ const SA = "https://www.scrumalliance.org/get-certified";
 const SO = "https://www.scrum.org";
 const PK = "https://prokanban.org";
 
-export const PARTNER_COURSES: PartnerCourse[] = [
+const ALL_PARTNER_COURSES: PartnerCourse[] = [
   // ------------------------------------------------------------------ Scrum Alliance
   { partner: "scrum-alliance", slug: "csm", acronym: "CSM", title: "Certified ScrumMaster®", group: "Scrum Master track", level: "Foundational", duration: "16+ hours", prerequisites: "None", summary: "The Scrum framework, its roles, events and artifacts, and how to put them to work with a team.", url: `${SA}/scrum-master-track/certified-scrummaster` },
   { partner: "scrum-alliance", slug: "a-csm", acronym: "A-CSM", title: "Advanced Certified ScrumMaster®", group: "Scrum Master track", level: "Advanced", duration: "16+ hours", prerequisites: "CSM", summary: "Builds on CSM with facilitation, team engagement and working with Scrum beyond a single team.", url: `${SA}/scrum-master-track/advanced-certified-scrummaster` },
@@ -124,6 +127,12 @@ export const PARTNER_COURSES: PartnerCourse[] = [
   { partner: "scrum-org", slug: "backlog-refinement", title: "Product Backlog Refinement™", group: "Self-paced courses", format: "Self-paced microlearning", summary: "A short course on refinement as an ongoing Scrum activity.", url: `${SO}/all-courses/self-paced/product-backlog-refinement` },
   { partner: "scrum-org", slug: "ai-fluency", acronym: "AIF I", title: "AI Fluency for Product Team Members™", group: "Self-paced courses", format: "Self-paced online", summary: "Using AI effectively and responsibly in everyday product work.", url: `${SO}/all-courses/self-paced/ai-fluency-product-team-members` },
 ];
+
+/** Partners shown on the site. Hidden partners are left out everywhere. */
+export const PARTNER_INFO: PartnerInfo[] = ALL_PARTNER_INFO.filter((p) => isPartnerVisible(p.slug));
+export const PARTNER_COURSES: PartnerCourse[] = ALL_PARTNER_COURSES.filter((c) => isPartnerVisible(c.partner));
+/** e.g. "Scrum.org and ProKanban.org" — for sentences that name the visible partners. */
+export const PARTNER_NAMES = joinNames(PARTNER_INFO.map((p) => p.name));
 
 export function partnerInfo(slug: string): PartnerInfo | undefined {
   return PARTNER_INFO.find((p) => p.slug === slug);

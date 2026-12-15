@@ -1,13 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { fetchPartnerOffers, type PartnerOffer } from "@/lib/api";
-import { PACA_COURSES, PARTNER_INFO, coursesFor } from "@/lib/catalog";
+import { PACA_COURSES, PARTNER_INFO, PARTNER_NAMES, coursesFor } from "@/lib/catalog";
 import { partnerBrand } from "@/lib/brand";
 import { discountLabel } from "@/components/CourseCard";
 import { PageHero } from "@/components/PageHero";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("Explore courses", "Courses from PACA's training partners Scrum.org, ProKanban.org and Scrum Alliance, with discounts for PACA members.", "/courses");
+export const metadata = pageMeta("Explore courses", `Courses from PACA's training partners ${PARTNER_NAMES}, with discounts for PACA members.`, "/courses");
 
 export const dynamic = "force-dynamic";
 

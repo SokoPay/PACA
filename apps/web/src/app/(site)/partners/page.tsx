@@ -3,13 +3,17 @@ import { fetchPartners } from "@/lib/api";
 import { PARTNERS } from "@/lib/brand";
 import { PageHero } from "@/components/PageHero";
 import { pageMeta } from "@/lib/seo";
+import { HIDDEN_PARTNERS, isPartnerVisible } from "@/lib/partner-visibility";
 
 export const metadata = pageMeta("Partners", "Organisations PACA partners with for training, tooling and discounts.", "/partners");
 
 export default async function PartnersPage() {
   const known = new Set(PARTNERS.map((p) => p.name.toLowerCase()));
   // Partners added in the database that don't have a logo here are listed below the logo cards.
-  const partners = (await fetchPartners().catch(() => [])).filter((p) => !known.has(p.name.toLowerCase()));
+  const hiddenNames = new Set([...HIDDEN_PARTNERS].map((s) => s.replace(/-/g, " ")));
+  const partners = (await fetchPartners().catch(() => [])).filter(
+    (p) => !known.has(p.name.toLowerCase()) && isPartnerVisible(p.slug) && !hiddenNames.has(p.name.toLowerCase()),
+  );
 
   return (
     <main>

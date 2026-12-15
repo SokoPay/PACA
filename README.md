@@ -282,8 +282,9 @@ own test card and test mobile money options. A simple test card is
 
 ## Partner courses and member discounts
 
-**Explore courses** (`/courses`) lists the training partners (Scrum.org,
-ProKanban.org, Scrum Alliance) and PACA's own courses (coming soon). Each
+**Explore courses** (`/courses`) lists the training partners (Scrum.org and
+ProKanban.org; Scrum Alliance is temporarily hidden, see
+`apps/web/src/lib/partner-visibility.ts`) and PACA's own courses (coming soon). Each
 partner has a page of course cards (`/courses/partners/<partner>`), and each
 card opens a course page with the facts, the PACA member offer, and a button to
 take the course on the partner's site.
